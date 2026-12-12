@@ -3,7 +3,8 @@
 <head>
     <meta charset='UTF-8'>
     <title>Header</title>
-    <link rel='stylesheet' href='includes/style.css'>
+    <link rel='stylesheet' href='includes/css/style.css'>
+     <link rel='stylesheet' href = 'includes/css/header.css'>
 </head>
 <body>
     <header class="site-header">

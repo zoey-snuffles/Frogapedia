@@ -38,7 +38,8 @@ $species = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset='UTF-8'>
     <title>Home Page</title>
-    <link rel = 'stylesheet' href = 'includes/style.css'>
+    <link rel = 'stylesheet' href = 'includes/css/style.css'>
+     <link rel= 'stylesheet' href = 'includes/css/frog.css'>
     <?php include 'includes/header.php'; ?>
 </head>
 <body>
@@ -77,3 +78,4 @@ $species = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php endforeach; ?>
 </div>
 </body>
+<?php include 'includes/footer.php'; ?>

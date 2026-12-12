@@ -1,0 +1,83 @@
+/* Footer */
+.frog-footer {
+    background-color: #11291c;
+    color: #eef3e8;
+    padding: 45px 6% 20px;
+    margin-top: 60px;
+    border-top: 3px solid #8fcf72;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Headings */
+.footer-section h2 {
+    color: #8fcf72;
+    font-size: 28px;
+    margin: 0 0 15px;
+}
+
+.footer-section h3 {
+    color: #8fcf72;
+    font-size: 21px;
+    margin: 0 0 15px;
+}
+
+/* Descriptions */
+.footer-section p {
+    color: #dce8d8;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Navigation links */
+.footer-section a {
+    display: block;
+    width: fit-content;
+    color: #dce8d8;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.footer-section a:hover {
+    color: #8fcf72;
+    transform: translateX(4px);
+}
+
+/* Copyright section */
+.footer-bottom {
+    border-top: 1px solid #35523c;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: #b4c6b1;
+    margin: 8px 0;
+}
+
+.footer-bottom .footer-slogan {
+    color: #8fcf72;
+    font-style: italic;
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 700px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .footer-section a {
+        margin: 10px auto;
+    }
+}

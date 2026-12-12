@@ -1,0 +1,272 @@
+body {
+    background-color: #A3B18A;
+}
+
+
+/**************************HEADER*******************************/
+.site-header {
+    width: 100%;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background-color: #14251b;
+    border-bottom: 1px solid #294332;
+
+    box-sizing: border-box;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #f1f5ed;
+    font-size: 30px;
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 36px;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar a {
+    position: relative;
+
+    color: #c5d3c7;
+    text-decoration: none;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+.navbar a:hover {
+    color: #8fcf72;
+}
+
+
+/* LITTLE UNDERLINE ANIMATION */
+
+.navbar a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #8fcf72;
+
+    transition: width 0.2s ease;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+
+/* LOGIN */
+
+.login-btn {
+    padding: 12px 24px;
+
+    background-color: #8fcf72;
+    color: #14251b;
+
+    border-radius: 20px;
+
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+
+    transition: 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #a7df8e;
+    transform: translateY(-2px);
+}
+
+/*********************** search bar for FROG.PHP*******************/
+.frog-search-container {
+    width: 85%;
+    max-width: 700px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.frog-search-container h1 {
+    color: #18251d;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.frog-search-container p {
+    color: #294332;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.frog-search {
+    display: flex;
+    align-items: center;
+    background-color: #18251d;
+    padding: 8px;
+    border-radius: 40px;
+    border: 2px solid #294332;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.3s;
+}
+
+.frog-search:focus-within {
+    border-color: #8fcf72;
+}
+
+.frog-search input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 15px 20px;
+    color: #eef3e8;
+    font-size: 17px;
+}
+
+.frog-search input::placeholder {
+    color: #aabbab;
+}
+
+.frog-search button {
+    background-color: #8fcf72;
+    color: #18251d;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.frog-search button:hover {
+    background-color: #b1e49b;
+}
+
+
+/*********************** displaying frogs on FROG.PHP*******************/
+/* Container for all frog cards */
+.frog-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Individual frog card */
+.frog-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px;
+    background-color: #18251d;
+    border: 1px solid #294332;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+/* Card hover effect */
+.frog-card:hover {
+    transform: translateY(-4px);
+    border-color: #8fcf72;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Frog image */
+.frog-image {
+    width: 230px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/*shirnks this image down to fit*/
+.frog-image[src="images/Gray_Tree_Frog.png"] {
+    object-fit: contain;
+}
+
+/* Frog information */
+.frog-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Species name */
+.frog-info h2 {
+    color: #8fcf72;
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+/* Species description */
+.frog-info h4 {
+    color: #eef3e8;
+    font-size: 17px;
+    font-weight: normal;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/******************MEDIA RESPONSIVE**************/
+
+/* Mobile responsiveness */
+@media screen and (max-width: 650px) {
+    .frog-container {
+        width: 92%;
+    }
+
+    .frog-card {
+        flex-direction: column;
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .frog-image {
+        width: 100%;
+        height: 220px;
+    }
+
+    .frog-info {
+        width: 100%;
+    }
+
+    .frog-info h2 {
+        font-size: 24px;
+    }
+}

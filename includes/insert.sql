@@ -1,130 +1,10 @@
 /**********************************************************
-* All of my CREATE TABLES and INSERT INTO statements for my backend database
+* All INSERT INTO statements for my backend database
 * Deals with both user data and general frog data
 * Date of inital commit: 06.12.26
 **********************************************************/
 
-DROP TABLE IF EXISTS Maintenance_log, Feeding_log,
-Quiz_scores, Questions, Pets, Favorites, Facts,
-Care_guides, Users, Species, Habitats;
 
-CREATE TABLE Habitats (
-    habitatID INT AUTO_INCREMENT PRIMARY KEY,
-    location VARCHAR(50) NOT NULL,
-    temp_celsius INT NOT NULL,
-    humidity INT NOT NULL,
-    category VARCHAR(50) NOT NULL
-);
-
-CREATE TABLE Species (
-    speciesID INT AUTO_INCREMENT PRIMARY KEY,
-    name TEXT NOT NULL,
-    lifespan_wild VARCHAR(10) NOT NULL,
-    lifespan_captive VARCHAR(10) NOT NULL,
-    diet TEXT NOT NULL,
-    coloration TEXT NOT NULL,
-    size_cm_male INT NOT NULL,
-    size_cm_female INT NOT NULL,
-    weight_grams_male INT NOT NULL,
-    weight_grams_female INT NOT NULL,
-    habitatID INT,
-    FOREIGN KEY (habitatID) REFERENCES Habitats(habitatID)
-);
-
-CREATE TABLE Users (
-    userID INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(25) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    dob DATE NOT NULL,
-    first_name TEXT NOT NULL,
-    surname VARCHAR(50)
-);
-
-CREATE TABLE Care_guides (
-    guideID INT AUTO_INCREMENT PRIMARY KEY,
-    speciesID INT,
-    link VARCHAR(200) NOT NULL,
-    FOREIGN KEY (speciesID) REFERENCES Species(speciesID)
-);
-
-CREATE TABLE Facts (
-    factID INT AUTO_INCREMENT PRIMARY KEY,
-    speciesID INT,
-    fact VARCHAR(500),
-    FOREIGN KEY (speciesID) REFERENCES Species(speciesID)
-);
-
-CREATE TABLE Favorites (
-    favoriteID INT AUTO_INCREMENT PRIMARY KEY,
-    userID INT,
-    speciesID INT,
-    FOREIGN KEY (userID) REFERENCES Users(userID),
-    FOREIGN KEY (speciesID) REFERENCES Species(speciesID)
-);
-
-CREATE TABLE Pets (
-    petID INT AUTO_INCREMENT PRIMARY KEY,
-    userID INT,
-    speciesID INT,
-    name TEXT NOT NULL,
-    age INT NOT NULL,
-    FOREIGN KEY (userID) REFERENCES Users(userID),
-    FOREIGN KEY (speciesID) REFERENCES Species(speciesID)
-);
-
-CREATE TABLE Questions (
-    questionID INT AUTO_INCREMENT PRIMARY KEY,
-    questions VARCHAR(500) NOT NULL
-);
-
-CREATE TABLE Quiz_scores (
-    quizID INT AUTO_INCREMENT PRIMARY KEY,
-    userID INT,
-    questionsID INT,
-    score INT,
-    FOREIGN KEY (userID) REFERENCES Users(userID),
-    FOREIGN KEY (questionsID) REFERENCES Questions(questionID)
-);
-
-CREATE TABLE Feeding_log (
-    feeding_logID INT AUTO_INCREMENT PRIMARY KEY,
-    petID INT,
-    date DATE,
-    amount_grams INT,
-    type TEXT,
-    supplement VARCHAR(50),
-    FOREIGN KEY (petID) REFERENCES Pets(petID)
-);
-
-CREATE TABLE Maintenance_log (
-    maintenance_logID INT AUTO_INCREMENT PRIMARY KEY,
-    petID INT,
-    date DATE NOT NULL,
-    temp_celsius INT NOT NULL,
-    humidity INT NOT NULL,
-    last_cleaned DATE,
-    FOREIGN KEY (petID) REFERENCES Pets(petID)
-);
-
-
-/* adding extra columns before insertion*/
-ALTER TABLE Habitats
-    DELETE COLUMN temp_celcius, humidity;
-
-ALTER TABLE Species
-    MODIFY lifespan_wild VARCHAR(30) NULL,
-    MODIFY lifespan_captive VARCHAR(30) NULL,
-    MODIFY size_cm_male DECIMAL(6,2) NULL,
-    MODIFY size_cm_female DECIMAL(6,2) NULL,
-    MODIFY weight_grams_male DECIMAL(8,2) NULL,
-    MODIFY weight_grams_female DECIMAL(8,2) NULL,
-    ADD COLUMN scentific_name VARCHAR(200),
-    ADD COLUMN temp_celcius INT,
-    ADD COLUMN humidity INT;
-
-
-ALTER TABLE Questions
-    ADD COLUMN answers VARCHAR(500);
 
 /*insert real frog data alongside fake user data*/
 
@@ -389,4 +269,26 @@ INSERT INTO Maintenance_log (petID, date, temp_celsius, humidity, last_cleaned) 
 (7, '2026-12-05', 23, 71, '2026-12-01');
 
 
-
+UPDATE Species
+SET Images = CASE speciesID
+    WHEN 1 THEN 'Red-eyed_Tree_Frog.png'
+    WHEN 2 THEN 'Whites_Tree_Frog.webp'
+    WHEN 3 THEN 'Green_and_Black.png'
+    WHEN 4 THEN 'Strawberry_Dart.png'
+    WHEN 5 THEN 'Dyeing_Poison_Dart.png'
+    WHEN 6 THEN 'Banded_Yellow_Poison_Dart.avif'
+    WHEN 7 THEN 'African_Bullfrog.png'
+    WHEN 8 THEN 'American_Bullfrog.png'
+    WHEN 9 THEN 'African_Clawed_Frog.jpg'
+    WHEN 10 THEN 'Common_Frog.png'
+    WHEN 11 THEN 'Wood_Frog.png'
+    WHEN 12 THEN 'Northern_Lepoard_Frog.jpg'
+    WHEN 13 THEN 'Goliath_Frog.png'
+    WHEN 14 THEN 'False_Tomato_Frog.webp'
+    WHEN 15 THEN 'Golden_Mantella.png'
+    WHEN 16 THEN 'Panamanian_Golden_Frog.jpg'
+    WHEN 17 THEN 'Lemur_Leaf_Frog.jpg'
+    WHEN 18 THEN 'Gray_Tree_Frog.png'
+    WHEN 19 THEN 'American_Green_Tree_Frog.webp'
+    WHEN 20 THEN 'Barking_Tree_Frog.png'
+END

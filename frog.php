@@ -4,7 +4,7 @@
 
 require_once 'includes/db.php';
 
-$search = $_GET['search'];
+$search = $_GET['search'] ?? '';
 
 if ($search != '') {
 
@@ -52,7 +52,7 @@ $species = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <form class="frog-search" method="GET">
             <input type="search"
-                name="search"
+                name= "search"
                 placeholder="Search for a frog..."
                 aria-label="Search for a frog"
                 autocomplete="off">

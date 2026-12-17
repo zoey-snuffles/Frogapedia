@@ -110,6 +110,10 @@
     object-fit: contain;
 }
 
+.frog-image[src="images/Lemur_Leaf_Frog.png"] {
+    object-fit: contain;
+}
+
 /* Frog information */
 .frog-info {
     flex: 1;

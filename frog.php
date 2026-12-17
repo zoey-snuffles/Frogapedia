@@ -4,7 +4,7 @@
 
 require_once 'includes/db.php';
 
-$search = $_GET['search'] ?? '';
+$search = $_GET['search'];
 
 if ($search != '') {
 

@@ -1,42 +1,40 @@
 <?php
 
-$user = $_SESSION['username'];
-$userID = $_SESSION['userID'];
+    $user = $_SESSION['username'];
+    $userID = $_SESSION['userID'];
 
-//pulling up user score
-$sql = "SELECT COALESCE(SUM(qs.score), 0) FROM Quiz_scores qs
-JOIN Users u
-on qs.userID = u.userID
-WHERE u.userID = :userID";
+    //pulling up user score
+    $sql = "SELECT COALESCE(SUM(qs.score), 0) FROM Quiz_scores qs
+            JOIN Users u
+            on qs.userID = u.userID
+            WHERE u.userID = :userID";
 
-$stmt = $conn->prepare($sql);
-$stmt->bindParam(':userID', $userID);
+    $stmt = $conn->prepare($sql);
+    $stmt->bindParam(':userID', $userID);
 
-$stmt->execute();
-$totalPoints = $stmt->fetchColumn();
+    $stmt->execute();
+    $totalPoints = $stmt->fetchColumn();
 
-//selecting random quiz question
-$sql = "SELECT * FROM Questions q
-EXCEPT
-SELECT * FROM Quiz_scores qs
-on q.questionID = qs.questionID
-WHERE :userID = NULL OR score = 0
-ORDER BY RAND() LIMIT 1";
+    //selecting random quiz question
+    $sql = "SELECT * FROM Questions q
+            EXCEPT
+            SELECT * FROM Quiz_scores qs
+            on q.questionID = qs.questionID
+            WHERE :userID = NULL OR score = 0
+            ORDER BY RAND() LIMIT 1";
 
-$stmt = $pdo->prepare($sql);
+    $stmt = $pdo->prepare($sql);
 
-$stmt->execute([
-    'userID' => $userID
-]);
-
-
+    $stmt->execute([
+        'userID' => $userID
+    ]);
 ?>
+
 <!DOCTYPE html>
 <html lang='en'>
 <head>
     <meta charset='UTF-8'>
     <title>Quiz Page</title>
-    <link rel = 'stylesheet' href = 'includes/css/style.css' >
     <link rel= 'stylesheet' href = 'includes/css/quiz.css'>
     <script src="quiz.js" defer></script>
     <?php include 'includes/header.php'; ?>

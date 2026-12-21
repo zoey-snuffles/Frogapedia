@@ -22,8 +22,7 @@
     $totalPoints = $stmt->fetchColumn();
 
     //pull questions that a user hasnt already answered correctly
-    $sql = "SELECT q.*
-            FROM Questions q
+    $sql = "SELECT q.* FROM Questions q
             LEFT JOIN Quiz_scores qs
             ON q.questionID = qs.questionsID
             AND qs.userID = :userID
@@ -43,7 +42,24 @@
     /*echo '<pre>';
     var_dump($question);
     echo '</pre>';*/
-        
+
+    //gather correct and incorrect answers + shuffle them
+    $sql = "SELECT correct, wrong1, wrong2, wrong3 FROM Questions
+            WHERE questionID = :questionID";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        'questionID' => $question['questionID']
+    ]);
+
+    $answers = $stmt->fetch(PDO::FETCH_NUM);
+
+    // Randomise answer order
+    shuffle($answers);
+
+
+    
 ?>
 
 <!DOCTYPE html>
@@ -70,12 +86,18 @@
     <h2>Question 1</h2>
     <p><?= htmlspecialchars($question['questions']) ?></p>
 
-    <button>Larva</button>
-    <button>Tadpole</button>
-    <button>Hatchling</button>
-    <button>Nymph</button>
+    <form method='POST'>
+    <?php foreach ($answers as $answer): ?>
 
-    <button onclick="exitQuiz()">Exit Quiz</button>
+        <button type='submit' name='answer'
+            value='<?= htmlspecialchars($answer, ENT_QUOTES) ?>'>
+            <?= htmlspecialchars($answer) ?>
+        </button>
+
+    <?php endforeach; ?>
+</form>
+
+    <button id = 'exit-btn' onclick="exitQuiz()">Exit Quiz</button>
 </div>
 
 </body>

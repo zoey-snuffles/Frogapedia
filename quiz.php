@@ -38,6 +38,11 @@
     ]);
 
     $question = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    //testing what the query returns
+    /*echo '<pre>';
+    var_dump($question);
+    echo '</pre>';*/
         
 ?>
 
@@ -63,7 +68,7 @@
 
 <div id ="quizQuestions">
     <h2>Question 1</h2>
-    <p><?= htmlspecialchars($Questions['question']) ?></p>
+    <p><?= htmlspecialchars($question['questions']) ?></p>
 
     <button>Larva</button>
     <button>Tadpole</button>

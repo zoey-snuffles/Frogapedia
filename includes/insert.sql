@@ -292,3 +292,23 @@ SET Images = CASE speciesID
     WHEN 19 THEN 'American_Green_Tree_Frog.webp'
     WHEN 20 THEN 'Barking_Tree_Frog.png'
 END
+
+
+/*insert 3 wrong answers for each question*/
+INSERT INTO Questions (wrong1, worng2, wrong3)
+VALUES
+('Gray tree frog', 'Lemur leaf frog', 'Barking tree frog'),
+('Underneath rocks', 'In underground burrows', 'On the bottom of ponds'),
+('Small insects', 'Algae', 'Decaying leaves'),
+('African bullfrog', 'American bullfrog', 'African clawed frog'),
+('Goliath frog', 'Golden mantella', 'Red-eyed tree frog'),
+('American bullfrog', 'Northern leopard frog', 'Common frog'),
+('Borneo', 'Sri Lanka', 'Sumatra'),
+('Goliath frog', 'Wood frog', 'African bullfrog'),
+('Aquatic plants', 'Fruit', 'Small fish'),
+('Brown to blue', 'Green to red', 'Yellow to black'),
+('Sharp claws', 'Rough scales', 'Hooked toes'),
+('Red-eyed tree frog', 'Wood frog', 'Lemur leaf frog'),
+('Wood frog', 'Northern leopard frog', 'American bullfrog'),
+('Red and blue', 'Green and brown', 'Orange and white'),
+('Male', 'Both equally', 'Neither');

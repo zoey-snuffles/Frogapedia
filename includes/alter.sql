@@ -43,3 +43,11 @@ UPDATE Species
     SET Images = 'Lemur_Leaf_Frog.png'
     WHERE speciesID = 17;
 
+
+/*create 3 wrong answers into Questions tables*/
+ALTER TABLE Questions
+    CHANGE COLUMN answers correct VARCHAR(500) NOT NULL,
+    ADD COLUMN wrong1 VARCHAR(500) NOT NULL,
+    ADD COLUMN wrong2 VARCHAR(500) NOT NULL,
+    ADD COLUMN wrong3 VARCHAR(500) NOT NULL;
+

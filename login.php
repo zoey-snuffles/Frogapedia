@@ -22,7 +22,7 @@
             $stmt = $pdo->prepare($sql);
 
             $stmt->execute([
-                    'username' => $username,
+                    'username' => $username
                 ]);
 
             $user = $stmt->fetch(PDO::FETCH_ASSOC);

@@ -1,33 +1,44 @@
 <?php
 
+    session_start();
+
+    require_once 'includes/db.php';
+
     $user = $_SESSION['username'];
     $userID = $_SESSION['userID'];
+    
 
     //pulling up user score
-    $sql = "SELECT COALESCE(SUM(qs.score), 0) FROM Quiz_scores qs
-            JOIN Users u
-            on qs.userID = u.userID
-            WHERE u.userID = :userID";
+    $sql = "SELECT COALESCE(SUM(Quiz_scores.score), 0) FROM Quiz_scores 
+            JOIN Users
+            USING (userId)
+            WHERE userID = :userID";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->bindParam(':userID', $userID);
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+                    'userID' => $userID
+                ]);
 
-    $stmt->execute();
     $totalPoints = $stmt->fetchColumn();
 
-    //selecting random quiz question
-    $sql = "SELECT * FROM Questions q
-            EXCEPT
-            SELECT * FROM Quiz_scores qs
-            on q.questionID = qs.questionID
-            WHERE :userID = NULL OR score = 0
-            ORDER BY RAND() LIMIT 1";
+    //pull questions that a user hasnt already answered correctly
+    $sql = "SELECT q.*
+            FROM Questions q
+            LEFT JOIN Quiz_scores qs
+            ON q.questionID = qs.questionsID
+            AND qs.userID = :userID
+            WHERE qs.questionsID IS NULL OR qs.score = 0
+            ORDER BY RAND()
+            LIMIT 1";
 
     $stmt = $pdo->prepare($sql);
 
     $stmt->execute([
         'userID' => $userID
     ]);
+
+    $question = $stmt->fetch(PDO::FETCH_ASSOC);
+        
 ?>
 
 <!DOCTYPE html>
